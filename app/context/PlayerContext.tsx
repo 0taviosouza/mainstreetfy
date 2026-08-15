@@ -9,20 +9,21 @@ type PlayerValue = {
 };
 
 const PlayerContext = createContext<PlayerValue | null>(null);
-export const AUDIO_MESSAGE = "Add your local demo track to public/audio/demo-track.mp3 to enable playback.";
+const DEFAULT_VOLUME = .72;
+export const AUDIO_MESSAGE = "Playback is unavailable right now. Please try again.";
 
 export function PlayerProvider({children, notify}:{children:React.ReactNode;notify:(message:string)=>void}) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying,setPlaying] = useState(false);
   const [currentTime,setCurrentTime] = useState(0);
   const [duration,setDuration] = useState(0);
-  const [volume,setVolumeState] = useState(.72);
+  const [volume,setVolumeState] = useState(DEFAULT_VOLUME);
   const [isMuted,setMuted] = useState(false);
 
   useEffect(()=>{
     const audio = new Audio(demoTrack.audioSrc);
     audio.preload = "metadata";
-    audio.volume = volume;
+    audio.volume = DEFAULT_VOLUME;
     const time = () => setCurrentTime(audio.currentTime || 0);
     const metadata = () => setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
     const ended = () => setPlaying(false);

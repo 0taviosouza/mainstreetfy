@@ -39,6 +39,7 @@ yarn-error.log*
 /outputs/
 /work/
 
-# Local licensed demo audio is intentionally never committed
+# Only the user-supplied demo track is versioned for the live player
 /public/audio/*
 !/public/audio/.gitkeep
+!/public/audio/demo-track.mp3

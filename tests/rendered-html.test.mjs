@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 async function render() {
@@ -29,20 +29,22 @@ test("server-renders the finished Mainstreetfy experience", async () => {
   assert.doesNotMatch(html, /Your site is taking shape|Building your site|codex-preview/i);
 });
 
-test("keeps desktop, mobile, and no-audio behavior in the shipped source", async () => {
-  const [component, context, styles, layout, hosting] = await Promise.all([
+test("ships the demo song with desktop, mobile, and playback fallback behavior", async () => {
+  const [component, context, styles, layout, hosting, audio] = await Promise.all([
     readFile(new URL("../app/components/MainstreetfyApp.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/context/PlayerContext.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../.openai/hosting.json", import.meta.url), "utf8"),
+    stat(new URL("../public/audio/demo-track.mp3", import.meta.url)),
   ]);
 
   assert.match(component, /DesktopPlayer/);
   assert.match(component, /MobileMiniPlayer/);
   assert.match(component, /MobileNowPlaying/);
-  assert.match(context, /public\/audio\/demo-track\.mp3/);
+  assert.match(context, /Playback is unavailable right now/);
   assert.match(context, /catch\{setPlaying\(false\);notify\(AUDIO_MESSAGE\);\}/);
+  assert.ok(audio.size > 1_000_000, "the shipped demo song should not be an empty placeholder");
   assert.match(styles, /@media\(max-width:767px\)/);
   assert.match(layout, /Mainstreetfy — Music for the road ahead/);
   assert.match(hosting, /"project_id"\s*:\s*"appgprj_/);

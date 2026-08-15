@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { Album, Bell, ChevronDown, CirclePlus, Ellipsis, Expand, Heart, Home, Library, ListMusic, Maximize2, Mic2, MonitorSpeaker, Pause, Play, Plus, Repeat2, Search, Share2, Shuffle, SkipBack, SkipForward, UserRound, Volume1, Volume2, VolumeX, X } from "lucide-react";
+import { Bell, ChevronDown, CirclePlus, Ellipsis, Expand, Home, Library, ListMusic, Maximize2, Mic2, MonitorSpeaker, Pause, Play, Plus, Repeat2, Search, Share2, Shuffle, SkipBack, SkipForward, UserRound, Volume2, VolumeX, X } from "lucide-react";
 import { byId, demoTrack, music, MusicItem, sections } from "../data/mockMusic";
 import { PlayerProvider, usePlayer } from "../context/PlayerContext";
 
